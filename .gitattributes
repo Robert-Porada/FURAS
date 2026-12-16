@@ -1,0 +1,2 @@
+# Images are binary: never convert their line endings
+*.tga binary

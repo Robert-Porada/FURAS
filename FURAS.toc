@@ -1,0 +1,24 @@
+## Interface: 11200
+## Title: FURAS
+## Notes: Feline Unit Reflecting Adventurer's Status - a cat on screen that shows what your character is doing.
+## Author: Chylinska (N'Zoth)
+## Version: 1.1.0
+## SavedVariables: FurasConfig
+
+Images.lua
+Config.lua
+Animations.lua
+Core.lua
+Picture.lua
+Effects.lua
+Display.lua
+States.lua
+Racials.lua
+Classes.lua
+Debuffs.lua
+Professions.lua
+PvP.lua
+Items.lua
+Party.lua
+Options.lua
+Main.lua
