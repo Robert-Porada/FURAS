@@ -1,4 +1,4 @@
--- Your own cat's frame: moving, resizing, petting, the settings gear. Its picture comes from
+-- Your own cat's frame: moving, resizing, petting, the settings gear, the emote button. Its picture comes from
 -- Picture.lua. See Core.lua for how the files work together.
 
 local F = FURAS
@@ -93,6 +93,12 @@ gear:SetScript("OnClick", function() F.ToggleOptions() end)
 -- Top half of the picture (the head): clicking it pets the character.
 local petArea = F.PetArea(frame, "FurasPetArea", function() F.PetOwnCat(nil) end)
 
+-- Emote button in the top-right corner (Images/emotes): it shows like the gear, and a click opens
+-- the emotes (Emotes.lua). Above the head, which takes the mouse there too.
+local emotes, emotesTexture = F.CornerIcon(frame, "Button", "FurasEmoteButton", "TOPRIGHT", "emotes")
+emotes:SetFrameLevel(petArea:GetFrameLevel() + 1)
+emotes:SetScript("OnClick", function() F.ToggleEmotes() end)
+
 function F.ApplyLayout()
     frame:SetWidth(FurasConfig.size)
     frame:SetHeight(FurasConfig.size)
@@ -108,6 +114,7 @@ function F.ApplyLayout()
     background:Hide()
     gripTexture:Hide()
     gearTexture:Hide()
+    emotesTexture:Hide()
     if FurasConfig.locked then
         grip:Hide()
     else
@@ -176,17 +183,44 @@ local function SaveLayout()
     F.ApplyLayout()
 end
 
+local mouseOver = false   -- the mouse is over the frame
+local emotesOpen = false
+
 local function ShowBackground()
+    mouseOver = true
+    if emotesOpen then return end
     gearTexture:Show()
+    emotesTexture:Show()
     if FurasConfig.locked then return end
     background:Show()
     gripTexture:Show()
 end
-local function HideBackground()
+local function HideIcons()
     background:Hide()
     gripTexture:Hide()
     gearTexture:Hide()
+    emotesTexture:Hide()
 end
+local function HideBackground()
+    mouseOver = false
+    HideIcons()
+end
+
+-- The ring of emotes opened or closed (Emotes.lua): while it is open, the cat has no icons or
+-- background. The emote button still takes the mouse: a second click closes the ring.
+function F.EmotesOpen(open)
+    emotesOpen = open
+    if open then
+        HideIcons()
+        gear:Hide()
+        grip:Hide()
+        return
+    end
+    gear:Show()
+    if not FurasConfig.locked then grip:Show() end
+    if mouseOver then ShowBackground() end
+end
+
 frame:SetScript("OnEnter", ShowBackground)
 frame:SetScript("OnLeave", HideBackground)
 grip:SetScript("OnEnter", ShowBackground)
@@ -195,6 +229,8 @@ petArea:SetScript("OnEnter", ShowBackground)
 petArea:SetScript("OnLeave", HideBackground)
 gear:SetScript("OnEnter", ShowBackground)
 gear:SetScript("OnLeave", HideBackground)
+emotes:SetScript("OnEnter", ShowBackground)
+emotes:SetScript("OnLeave", HideBackground)
 
 local function StartMoving()
     if not FurasConfig.locked then frame:StartMoving() end

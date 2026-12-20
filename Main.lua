@@ -13,6 +13,9 @@ local ORDER = {
     "levelup", "victory", "defeat", "honor_kill", "skill_up", "fish_caught", "fish_escaped", "gardening",
     "war_stomp", "escape_artist", "blink", "totem", "spirit_link", "holy_shock", "judgement", "charge", "mortal_strike", "shout", "trap",
     "roll_won", "roll_lost", "auction_sold", "pet", "dance", "wave",
+    "emote_thumbs_up", "emote_thumbs_down", "emote_heart", "emote_joy", "emote_cry", "emote_angry", "emote_facepalm",
+    "emote_shock", "emote_confused", "emote_please", "emote_sad", "emote_blush", "emote_flirt", "emote_neutral",
+    "emote_sick", "emote_cool", "emote_money", "emote_sleep",
     -- debuffs: loss of control first (the mage's own Icicles freeze wins over ice); drowning wins
     -- over roots and damage over time
     "knockdown", "stun", "icicles", "frozen", "sleep", "polymorph", "charmed", "fear", "silence",
@@ -42,7 +45,9 @@ local ORDER = {
     "casting", "bags_full", "whisper", "typing",
     -- windows
     "auction", "bank", "mail", "npc_talk",
-    "eating_orange", "eating", "drinking", "taxi", "mounted", "plainsrunning_3", "plainsrunning_2", "plainsrunning_1", "lowhp", "afk", "broken_gear", "resting",
+    "eating_orange", "eating", "drinking", "taxi", "mounted", "plainsrunning_3", "plainsrunning_2", "plainsrunning_1",
+    "asleep", -- /sleep: lasts until you move, so only over the states of doing nothing
+    "lowhp", "afk", "broken_gear", "resting",
     "idle",
 }
 
@@ -166,6 +171,7 @@ frame:SetScript("OnUpdate", function()
     sinceUpdate = sinceUpdate + arg1
     if sinceUpdate >= 0.5 or (waiting and GetTime() - shownSince >= FurasConfig.minShow) then
         sinceUpdate = 0
+        F.CheckWindows()
         UpdateState()
     end
 end)

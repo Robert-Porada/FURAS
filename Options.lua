@@ -173,7 +173,7 @@ end
 local function Groups() return {
     { "General & events", {
         { "Ghost", "ghost" }, { "Dead", "dead" }, { "Level up", "levelup" }, { "Petting", "pet" },
-        { "Dance", "dance" }, { "Wave", "wave" }, { "Roll won", "roll_won" }, { "Roll lost", "roll_lost" },
+        { "Roll won", "roll_won" }, { "Roll lost", "roll_lost" },
         { "Auction sold", "auction_sold" }, { "Casting", "casting" }, { "Bags full", "bags_full" },
         { "Whisper", "whisper" }, { "Typing", "typing" }, { "Low HP", "lowhp" }, { "AFK", "afk" },
         { "Broken gear", "broken_gear" } } },
@@ -238,6 +238,14 @@ local function Groups() return {
         { "Resting", "resting" } } },
     { "Windows", {
         { "Auction house", "auction" }, { "Bank", "bank" }, { "Mail", "mail" }, { "Talking to NPCs", "npc_talk" } } },
+    { "Emotes", {
+        { "Dance", "dance" }, { "Wave", "wave" }, { "Thumbs up", "emote_thumbs_up" },
+        { "Thumbs down", "emote_thumbs_down" }, { "Heart", "emote_heart" }, { "Tears of joy", "emote_joy" },
+        { "Crying", "emote_cry" }, { "Angry", "emote_angry" }, { "Facepalm", "emote_facepalm" },
+        { "Shocked", "emote_shock" }, { "Confused", "emote_confused" }, { "Please", "emote_please" },
+        { "Sad", "emote_sad" }, { "Blushing", "emote_blush" }, { "Flirty", "emote_flirt" },
+        { "Unimpressed", "emote_neutral" }, { "Sick", "emote_sick" }, { "Cool", "emote_cool" },
+        { "Money", "emote_money" }, { "Sleeping", "emote_sleep", "asleep" } } },
 } end
 F.StateGroups = Groups -- for the tests
 

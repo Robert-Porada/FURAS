@@ -32,6 +32,7 @@ local PRESS = 0.18         -- part of squash.time spent pressing down
 local WIDEN_LAG = 0.03     -- the sides follow the height a moment later, in seconds
 local MAX_PARTICLES = 8    -- on one cat at a time
 local PARTICLE_SIZE = 0.16 -- default size, as a fraction of the picture
+local PACE_TIME = 0.5      -- grass that changes speed gets most of the way there in this many seconds
 local PART_MARGIN = 1      -- a part that is not `attached` may go this many pictures past each edge
 
 -- Seconds between bursts: `loop`, or a random time within it when it is { min, max }.
@@ -244,6 +245,7 @@ function F.AddEffects(cat)
     local queue = {}           -- seconds until each waiting particle appears
     local spawned = 0          -- particles spawned since the state started
     local burstLeft            -- seconds until the next burst (`loop`), or nil
+    local pace = 1             -- their speed now, as a share of their own (see CarryOn)
     local images = {}          -- the particles' pictures that exist; each new one takes one at random
 
     -- Emptied in place, not made anew. table.remove, not `= nil`: Lua 5.0 remembers the size set by
@@ -259,6 +261,22 @@ function F.AddEffects(cat)
         tex:SetWidth(picture * size)
         tex:SetHeight(picture * size)
         tex:SetAlpha(alpha)
+    end
+
+    -- The grass of running goes on when only its speed changes (the stages of Plainsrunning): what
+    -- is on screen stays where it is and gets faster or slower little by little.
+    local function CarriesOn(config)
+        return particles and config and config ~= particles and config.motion == "drift" and config.loop
+            and particles.motion == "drift" and particles.loop and config[1] == particles[1]
+    end
+
+    local function CarryOn(config)
+        local change = config.life / particles.life
+        for i = 1, table.getn(pool) do
+            if pool[i].age then pool[i].age = pool[i].age * change end -- the same part of the way
+        end
+        pace = pace * change -- the same speed as a moment ago
+        particles = config
     end
 
     local function QueueBurst(after)
@@ -316,6 +334,10 @@ function F.AddEffects(cat)
 
     local function StepParticles(elapsed)
         if not particles then return end
+        if pace ~= 1 then
+            pace = pace + (1 - pace) * math.min(1, elapsed / PACE_TIME)
+            elapsed = elapsed * pace
+        end
         -- Old particles first, so the ones that fade out make room for new ones.
         for j = 1, table.getn(pool) do
             if pool[j].age then StepParticle(pool[j], elapsed) end
@@ -543,14 +565,16 @@ function F.AddEffects(cat)
     -- Starting and stopping
     ---------------------------------------------------------------------------
 
-    function cat.StopEffects()
+    -- `nextOne`: the settings (Animations.lua) of the state that comes, if any.
+    function cat.StopEffects(nextOne)
         ShowGrowing(nil)
         ShowFlier(nil)
         stepOn = nil
         parts = nil
         cat.HideParts()
         if squash or shake then StopBody() end
-        particles, burstLeft, spawned = nil, nil, 0
+        if CarriesOn(nextOne and nextOne.particles) then return end
+        particles, burstLeft, spawned, pace = nil, nil, 0, 1
         ClearQueue()
         for i = 1, table.getn(pool) do
             pool[i].age = nil
@@ -600,6 +624,10 @@ function F.AddEffects(cat)
 
     -- Starts particles (Animations.lua `particles`); also used by a variant that has its own.
     function cat.StartParticles(config)
+        if CarriesOn(config) then
+            CarryOn(config)
+            return
+        end
         images = {}
         for i = 1, table.getn(config) do
             if FURAS_IMAGES[config[i]] then table.insert(images, config[i]) end

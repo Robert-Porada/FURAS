@@ -119,6 +119,8 @@ On("TRADE_SKILL_SHOW", function() tradeWindow = WINDOW_STATES[GetTradeSkillLine(
 On("TRADE_SKILL_CLOSE", function() tradeWindow = nil return true end)
 On("CRAFT_SHOW", function() craftWindow = WINDOW_STATES[GetCraftName()] return true end)
 On("CRAFT_CLOSE", function() craftWindow = nil return true end)
+F.Window("TradeSkillFrame", function() tradeWindow = nil end)
+F.Window("CraftFrame", function() craftWindow = nil end)
 
 On("CHAT_MSG_SKILL", function()
     local _, _, skill = string.find(arg1 or "", SKILL_UP)

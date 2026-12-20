@@ -2,6 +2,30 @@
 
 All notable changes for players. The newest version is on top.
 
+## 1.2.0 – 2026-12-20
+
+### Added
+
+- Emotes: the smiley in the cat's top-right corner (shown while the mouse is over the cat) opens a
+  ring of 20 emotes around it: thumbs up and down, heart, tears of joy, crying, angry, facepalm and
+  more. Only the cat plays them: your character does nothing and nothing appears in the chat.
+- Party members see your emotes too. They need FURAS 1.2.0 for the new ones; with 1.1.0 they see
+  your cat idle.
+- `/sleep`: the cat sleeps until you move or something else happens. In dungeons without a map
+  walking does not wake it.
+- An Emotes group in the settings, where each emote can be switched off. Dance and Wave moved there.
+
+### Changed
+
+- Plainsrunning: the grass now speeds up and slows down smoothly between stages instead of
+  disappearing and starting again.
+
+### Fixed
+
+- The cat no longer gets stuck at the mailbox when a teleport or a warlock's summon takes you away
+  from it. The same goes for the bank, the auction house, vendors, NPCs, quests and profession
+  windows.
+
 ## 1.1.0 – 2026-12-16
 
 First public release.

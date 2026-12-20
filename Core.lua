@@ -14,6 +14,7 @@
 --   Professions.lua  gathering, profession windows, fishing, skill ups
 --   PvP.lua        getting ready, duels, flags, battleground results, honorable kills
 --   Items.lua      items you use (eating the Conjured Mana Orange)
+--   Emotes.lua     emotes you pick from a ring of bubbles around your cat, /sleep
 --   Party.lua      party cats: telling the party your cat's state, drawing theirs
 --   Options.lua    the settings menu (gear in the frame's corner, /furas config)
 --   Main.lua       the order of states, switching between them, /furas
@@ -143,6 +144,36 @@ end
 function F.Has(kind)
     return function() return F.auras[kind] end
 end
+
+---------------------------------------------------------------------------
+-- Windows
+---------------------------------------------------------------------------
+
+-- A game window may go away without its closing event (a summon takes you away from the
+-- mailbox), so the windows on screen are watched too: `closed` runs when the game's frame `name`
+-- was shown and no longer is, and after every loading screen. The game's frames end the visit in
+-- their OnHide; an addon with a window of its own (aux) takes that script away and may show and hide
+-- the frame as it likes: then only the events count.
+local windows = {}
+function F.Window(name, closed)
+    table.insert(windows, { name = name, closed = closed, shown = false })
+end
+
+-- Main.lua calls it twice a second.
+function F.CheckWindows()
+    for i = 1, table.getn(windows) do
+        local w = windows[i]
+        local window = getglobal(w.name)
+        local shown = window and window:IsShown()
+        if w.shown and not shown and window and window:GetScript("OnHide") then w.closed() end
+        w.shown = shown
+    end
+end
+
+F.On("PLAYER_ENTERING_WORLD", function()
+    for i = 1, table.getn(windows) do windows[i].closed() end
+    return true
+end)
 
 ---------------------------------------------------------------------------
 -- Auras

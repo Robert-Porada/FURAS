@@ -396,7 +396,7 @@ function F.NewCat(parent)
     -- Puts a state on screen, with its effects.
     function cat.ShowState(state)
         cat.state = state
-        cat.StopEffects()
+        cat.StopEffects(FURAS_ANIMATIONS[state.key])
         cat.StartEffects()
         ShowPicture(state)
     end

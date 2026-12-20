@@ -1,12 +1,12 @@
 # FURAS
 
 [![WoW 1.12 (OctoWoW)](https://img.shields.io/badge/WoW-1.12%20%28OctoWoW%29-blue)](https://octowow.st)
-[![Addon version 1.1.0](https://img.shields.io/badge/addon%20version-1.1.0-brightgreen)](CHANGELOG.md)
+[![Addon version 1.2.0](https://img.shields.io/badge/addon%20version-1.2.0-brightgreen)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/robertporada)
 
-**F**eline **U**nit **R**eflecting **A**dventurer's **S**tatus – a cat on your screen that shows
-what your character is doing, with the cats of your party members right next to it.
+**F**eline **U**nit **R**eflecting **A**dventurer's **S**tatus – a little cat that lives on your
+screen and does whatever you do, with your party's cats right next to it.
 
 <p>
   <img src="media/idle.gif" width="200" alt="The cat idling and blinking">
@@ -20,7 +20,7 @@ you, casts your spells, fishes, rides, drowns, gets polymorphed, sells things at
 house – and when nothing is going on, it blinks, yawns and now and then plays a little scene.
 
 Group up with friends who have FURAS and their cats join yours: you see at a glance what everyone
-is up to, watch the same idle scenes together and pet each other's cats.
+is up to, watch the same idle scenes together, pet each other's cats and answer with a thumbs up.
 
 ## Party cats
 
@@ -32,9 +32,18 @@ very moment: fighting, casting a spell, fishing, drinking or sitting AFK. Their 
 their cat in their class colour, so one glance at the row tells you what your whole party is up
 to.
 
+## Emotes
+
+<img src="media/emotes.gif" width="636" alt="Two party members' cats play the Cool and Please emotes; your cat opens its ring of emotes and answers with a thumbs up">
+
+Hover over your cat, click the smiley in its top-right corner and pick one of **20 emotes**: thumbs
+up or down, a heart, tears of joy, a facepalm, puppy eyes, sunglasses and more. Only your cat plays
+them – your character does nothing and nothing appears in the chat – and your party sees them on
+your cat too.
+
 ## Your cat
 
-- **Nearly 150 states**, each with its own picture, many of them animated:
+- **Over 160 states**, each with its own picture, many of them animated:
   - **combat** – a picture for each class, low health, a boss in your target, mounted combat;
   - **class abilities** – up to five per class (forms, cooldowns, signature spells), plus healing,
     resurrecting, stealth, sprinting and fury;
@@ -98,6 +107,10 @@ only when it starts). Your settings are kept between versions – they are saved
 ## Usage
 
 - Hover over the cat and click the **gear** in its bottom-left corner to open the settings.
+- Click the **smiley** in its top-right corner for the emotes. The arrows turn the pages; Escape,
+  a second click or moving the mouse away closes them.
+- The game's own `/dance`, `/wave`, `/hello` and `/sleep` work on the cat too. After `/sleep` it
+  sleeps until you move.
 - **Move** the cat by dragging it, **resize** it with the grip in its bottom-right corner
   (both while unlocked).
 - **Click the head** to pet the cat – also when it is locked.
@@ -120,6 +133,9 @@ it and gives its default.
 ## Known limitations
 
 - English game client only (see Requirements).
+- In dungeons without a map, walking does not wake the cat after `/sleep`; a fight or anything else
+  it reacts to does.
+- Party members who still have FURAS 1.1.0 see your cat idle while it plays one of the new emotes.
 
 ## Bug reports
 

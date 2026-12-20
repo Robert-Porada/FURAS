@@ -468,6 +468,8 @@ FURAS_ANIMATIONS = {
     },
 }
 
+FURAS_ANIMATIONS.emote_sleep = { particles = FURAS_ANIMATIONS.afk.particles }
+FURAS_ANIMATIONS.asleep = { image = "emote_sleep", particles = FURAS_ANIMATIONS.afk.particles }
 FURAS_ANIMATIONS.sleep = { image = "afk", particles = FURAS_ANIMATIONS.afk.particles }
 
 -- Quest symbol ("quest_accept" = "!", "quest_done" = "?") that pops up above the head over

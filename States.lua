@@ -34,7 +34,7 @@ local MOUNT_TEXT = { "Increases speed", "Speed scales with your Riding skill", "
 local FOOD_NAME, DRINK_NAME = "Food", "Drink"
 
 -- Emote tokens passed to DoEmote, mapped to states.
-local EMOTES = { DANCE = "dance", WAVE = "wave", HELLO = "wave" }
+local EMOTES = { DANCE = "dance", WAVE = "wave", HELLO = "wave" } -- and SLEEP: F.FallAsleep
 
 local AUCTION_SOLD = FormatToPattern(ERR_AUCTION_SOLD_S or "A buyer has been found for your auction of %s.")
 local ROLL_WON = FormatToPattern(LOOT_ROLL_YOU_WON or "You won: %s")
@@ -61,6 +61,10 @@ local WINDOW_EVENTS = {
     QUEST_GREETING = { "quest", true }, QUEST_DETAIL = { "quest", true }, QUEST_PROGRESS = { "quest", true },
     QUEST_COMPLETE = { "quest", true }, QUEST_FINISHED = { "quest", false },
 }
+
+-- The game's frame of each window, in case its closing event never comes (F.Window).
+local WINDOW_FRAMES = { auction = "AuctionFrame", bank = "BankFrame", mail = "MailFrame",
+                        gossip = "GossipFrame", merchant = "MerchantFrame", quest = "QuestFrame" }
 
 -- Facts about the player, kept up to date by events. Shared with the other files:
 F.inCombat, F.casting, F.channeling = false, false, false
@@ -191,6 +195,7 @@ local function Changed() return true end -- for events that only ask for a new c
 
 On("PLAYER_ENTERING_WORLD", function()
     F.inCombat = UnitAffectingCombat("player")
+    F.casting, F.channeling = false, false -- the end of a cast may be lost in a loading screen
     F.CombatChanged()
     CheckGear()
     return true
@@ -286,6 +291,10 @@ for name, window in pairs(WINDOW_EVENTS) do
     local which, isOpen = window[1], window[2]
     On(name, function() open[which] = isOpen return true end)
 end
+for name, frameName in pairs(WINDOW_FRAMES) do
+    local which = name
+    F.Window(frameName, function() open[which] = false end)
+end
 
 ---------------------------------------------------------------------------
 -- Hooks
@@ -307,12 +316,16 @@ local function HookTyping()
     end)
 end
 
--- /dance, /wave and /hello all go through DoEmote(token, target).
+-- /dance, /wave, /hello and /sleep all go through DoEmote(token, target).
 local function HookEmotes()
     if not DoEmote then return end
     DoEmote = F.Wrap("DoEmote", DoEmote, function(token)
-        local key = token and EMOTES[string.upper(token)]
-        if key then F.Trigger(key) end
+        token = token and string.upper(token)
+        if token == "SLEEP" then
+            F.FallAsleep()
+        elseif token and EMOTES[token] then
+            F.PlayEmote(EMOTES[token])
+        end
     end)
 end
 
